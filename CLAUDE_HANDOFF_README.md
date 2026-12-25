@@ -477,7 +477,7 @@ Removed fabricated AURA KPIs and “LIVE” label; removed visible “case study
 npm install
 npm run dev
 npm run build
-# Git (ZIP has no .git; use your existing clone of https://github.com/light337-hub/prabhakar-portfolio)
+# Git (ZIP has no .git; use your existing clone of https://github.com/light337-hub/Prabhakar-j--portfolio)
 git checkout -b redesign
 # copy these project files over the clone (keep .git), then
 git add . && git commit -m "Phase 1: foundation, gold/black tokens, global scene shell"
@@ -515,7 +515,7 @@ The user wants a deliberate redesign discussion and phased implementation, not r
 - Phone: **+91 81224 50853**
 - LinkedIn: https://www.linkedin.com/in/sk-prabhakar
 - GitHub: https://github.com/light337-hub
-- Public repository: https://github.com/light337-hub/prabhakar-portfolio
+- Public repository: https://github.com/light337-hub/Prabhakar-j--portfolio
 - Resume file path in app: `/resume.pdf` (actual file exists at `public/resume.pdf`).
 
 All email actions must use `mailto:sk.prabhakar003@gmail.com`. All phone actions must use `tel:+918122450853`. Keep LinkedIn and GitHub social links functional. Remove the visible **“View all repositories on GitHub”** CTA from the Projects area, but **do not remove the GitHub social-profile link**.
@@ -524,7 +524,7 @@ All email actions must use `mailto:sk.prabhakar003@gmail.com`. All phone actions
 
 The uploaded archive was inspected. It is a React + Vite application and includes the original portfolio source, portrait, resume, and three certificate originals. This archive is the source baseline Claude must work from; do not assume it already includes later AI Studio workspace changes shown in screenshots.
 
-The archive's original Git metadata showed the repository on `main` at commit `1768f2905ba4f280fd35d7029f23c7c4c8b4165d` (certificate upload). The prepared clean archive intentionally removes `.git/` and `node_modules/`; those are machine-specific/local-only and can be recreated. The public GitHub repository remains the canonical remote: https://github.com/light337-hub/prabhakar-portfolio.
+The archive's original Git metadata showed the repository on `main` at commit `1768f2905ba4f280fd35d7029f23c7c4c8b4165d` (certificate upload). The prepared clean archive intentionally removes `.git/` and `node_modules/`; those are machine-specific/local-only and can be recreated. The public GitHub repository remains the canonical remote: https://github.com/light337-hub/Prabhakar-j--portfolio.
 
 ### Baseline file structure
 
@@ -800,7 +800,7 @@ Official references (check again because product details can change):
 
 ## 7. GitHub and local development
 
-Public repository: https://github.com/light337-hub/prabhakar-portfolio
+Public repository: https://github.com/light337-hub/Prabhakar-j--portfolio
 Branch at archive creation: `main`
 Last verified source commit in archive: `1768f2905ba4f280fd35d7029f23c7c4c8b4165d`.
 
