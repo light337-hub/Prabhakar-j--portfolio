@@ -32,7 +32,7 @@ const SHOTS = {
   journey:      { x: 0.26,  y: -0.06, z: 0.3,   roll: 0.007,  fov: 1.2 },
   certificates: { x: -0.3,  y: 0.05,  z: 0.2,   roll: -0.008, fov: 0.8 },
   // Phase 6: the final scene eases the camera slightly closer; a slow automatic orbit (below) adds life while the Earth is visible.
-  contact:      { x: -0.12, y: 0.04,  z: -0.45,  roll: 0.004,  fov: -1.2 }
+  contact:      { x: -0.12, y: 0.04,  z: 0,      roll: 0.004,  fov: 0 }   // PHASE 7: no dolly/zoom - it magnified the Earth ~5% past its anchor and clipped it at the viewport edge
 }
 const ZERO = { x: 0, y: 0, z: 0, roll: 0, fov: 0 }
 const shot = { x: 0, y: 0, z: 0, roll: 0, fov: 0 }
