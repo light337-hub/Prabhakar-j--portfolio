@@ -3,3 +3,8 @@ dist/
 .env
 .env.*
 !.env.example
+
+__pycache__/
+*.py[cod]
+tools/earth/earth_preview.jpg
+*.log

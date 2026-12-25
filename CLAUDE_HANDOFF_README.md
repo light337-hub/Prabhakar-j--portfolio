@@ -1,5 +1,48 @@
 # CLAUDE HANDOFF — PRABHAKAR J PORTFOLIO REDESIGN
 
+## PHASE 7 SESSION REPORT (1 Nov 2026) — Earth refinement (continuation account)
+
+**Status: CODE CHANGED + BUILT + BROWSER-TESTED in headless Chromium (software WebGL). Not approved by the user. Not tested on a real GPU.**
+
+### Recovery report (honest)
+- The shared conversation link returned only an empty client-rendered page shell: **its content could NOT be read.** Nothing was assumed from it.
+- The uploaded ZIP is **Phase 6 only**. It contains **no Phase 7 work**: no `earth_preview.jpg`, no relief / night / separate lights maps, no orbit-ribbon / particle / station-scene code from the previous account. Those items were **lost with the old account and were NOT rebuilt or faked**. Existing Phase 6 Earth assets (`earth-day/lights/clouds` x 2k/1k) were the only Earth files present.
+- Recovered state: Phase 6 EarthStation + shaders + 6 texture files + generator scripts. Completed Phase 6 pieces were left as-is.
+
+### Root cause of the vertical cloud stripes (FOUND + FIXED)
+`fnoise(shape, beta, ax)` in `tools/earth/make_earth_textures.py` built its spectral radius as `k = sqrt((fx/ax)^2 + fy^2)`. Its docstring says `ax>1` stretches features along longitude, but dividing `fx` by `ax` gives HIGH horizontal frequencies MORE power, so features become narrow in x and tall in y = vertical streaks. The clouds called it with ax = 3.2 / 2.2 / 1.6 (and the ocean-tone noise with 2.0). **Fix: `k = sqrt((fx*ax)^2 + fy^2)`.** The same bug also streaked the *ocean colour variation* in `earth-day-*.jpg` (subtle, 25% modulation); the day/lights maps were NOT regenerated (see limitations).
+
+### What changed
+- `tools/earth/make_earth_textures.py`: one-line `fnoise` fix (above).
+- **NEW** `tools/earth/make_clouds.py`: self-contained cloud-only generator (seconds, not 3 min): corrected anisotropy, domain-warped bands, pole-aware stretch, softer density ramp. Run: `python3 tools/earth/make_clouds.py`.
+- **REGENERATED** `public/images/earth/earth-clouds-2k.jpg`, `earth-clouds-1k.jpg` (the only assets regenerated).
+- `src/three/earth/earthShaders.js`: planet day sample uses a mip bias (+0.9) to soften baked land grain; greens calmed toward warm olive-gold (ocean untouched); cloud sampling mip bias + wider alpha ramp (less speckle).
+- `src/three/CameraRig.jsx`: `contact` shot no longer dollies (`z: 0, fov: 0`). It had magnified the Earth ~5% beyond its anchor so the planet clipped at the viewport edge. Gentle orbit/roll kept. Only the `contact` section shot changed.
+- `src/components/sections/Contact.jsx` + `src/styles.css` ("PHASE 7" block at the end): visible **MADURAI, INDIA** line (map-pin icon, gold, letter-spaced, real text, not a link) under the phone number. Gmail + phone remain the only direct contact methods; LinkedIn, GitHub, Resume unchanged; no form, no Formspree.
+- No dependency added. `package.json` untouched (note: `npm install` still updates the lockfile for react-router-dom).
+
+### Actual verification (this session)
+- `npm install`: OK. `npm run build`: **OK, built in ~12-17 s, 0 errors/warnings** (first real build of this project). `EarthStation` is its own chunk (13.8 kB, 4.9 kB gzip); `SceneRoot` 208 kB, `three` 689 kB (177 kB gzip), main 355 kB (115 kB gzip).
+- Headless Chromium + SwiftShader WebGL2 against `vite preview`, with `hardwareConcurrency` spoofed to 8 (the sandbox has <=2 cores, which correctly triggers the static fallback):
+  - 1440x900: `data-scene="webgl"`, exactly 1 canvas, Earth renders on its anchor, copy readable, no horizontal overflow, no JS/page errors. Only failed request: Google Fonts (sandbox has no internet).
+  - 390x844: webgl mode, Earth above copy, MADURAI, INDIA visible.
+  - `prefers-reduced-motion` -> `data-scene="static"`, 0 canvases, no errors. WebGL disabled -> static, 0 canvases, no errors.
+  - `/aura` (direct load and client navigation): 1 canvas, persists, no errors.
+  - Cloud map: stripe cause measured and visually verified gone (clouds now run east-west).
+- **NOT tested:** real GPU performance / frame rate, real fonts, touch, link clicks, hover, real Safari/Firefox, Lighthouse.
+
+### Remaining limitations / not done
+1. **Day/lights maps were not regenerated.** Land still has a stylised hand-authored look (not geographically exact) and some baked grain; ocean tone streaks from the same bug remain faintly in `earth-day-*`. To fix: `python3 tools/earth/make_earth_textures.py --preview` (~3.5 min, deterministic seed; land shape unchanged, ocean tone changes).
+2. **Not delivered (lost with the old account):** relief/bump map, separate night map, `earth_preview.jpg`, orbit-ribbon + travelling-particle redesign, gold land reflections beyond the existing ocean glint. Realistic NASA-class imagery cannot be generated here; for a truly photoreal planet supply public-domain maps (e.g. NASA Blue Marble / Black Marble, attribute) with the same equirectangular layout and drop them over the 6 JPGs.
+3. Clouds are procedural noise and read a little patchy over land.
+4. Pre-existing: ~6 px horizontal overflow at 390 px from the About portrait and AURA cards (hidden by `body{overflow-x:hidden}`, not user-visible); untouched.
+5. Dead code still on disk for cleanup: `ContactStation.jsx`, `globeTexture.js`, `ProjectVisual.jsx`, `DemoVisual.jsx`, old `.contact-globe` CSS.
+
+### NEXT
+User: `npm install && npm run build && npm run dev`, review Contact on a real GPU/phone. Then decide whether to (a) re-bake day/lights, (b) supply real imagery, (c) cleanup pass.
+
+---
+
 **Master instruction + living checkpoint. Read fully before editing. Last updated: 31 Oct 2026 (Phase 5 session).**
 
 ## PHASE 6 SESSION REPORT (1 Nov 2026) — Contact: real 3D Earth + transition into the final scene
@@ -434,7 +477,7 @@ Removed fabricated AURA KPIs and “LIVE” label; removed visible “case study
 npm install
 npm run dev
 npm run build
-# Git (ZIP has no .git; use your existing clone of https://github.com/light337-hub/prabhakar-portfolio)
+# Git (ZIP has no .git; use your existing clone of https://github.com/light337-hub/Prabhakar-j--portfolio)
 git checkout -b redesign
 # copy these project files over the clone (keep .git), then
 git add . && git commit -m "Phase 1: foundation, gold/black tokens, global scene shell"
@@ -472,7 +515,7 @@ The user wants a deliberate redesign discussion and phased implementation, not r
 - Phone: **+91 81224 50853**
 - LinkedIn: https://www.linkedin.com/in/sk-prabhakar
 - GitHub: https://github.com/light337-hub
-- Public repository: https://github.com/light337-hub/prabhakar-portfolio
+- Public repository: https://github.com/light337-hub/Prabhakar-j--portfolio
 - Resume file path in app: `/resume.pdf` (actual file exists at `public/resume.pdf`).
 
 All email actions must use `mailto:sk.prabhakar003@gmail.com`. All phone actions must use `tel:+918122450853`. Keep LinkedIn and GitHub social links functional. Remove the visible **“View all repositories on GitHub”** CTA from the Projects area, but **do not remove the GitHub social-profile link**.
@@ -481,7 +524,7 @@ All email actions must use `mailto:sk.prabhakar003@gmail.com`. All phone actions
 
 The uploaded archive was inspected. It is a React + Vite application and includes the original portfolio source, portrait, resume, and three certificate originals. This archive is the source baseline Claude must work from; do not assume it already includes later AI Studio workspace changes shown in screenshots.
 
-The archive's original Git metadata showed the repository on `main` at commit `1768f2905ba4f280fd35d7029f23c7c4c8b4165d` (certificate upload). The prepared clean archive intentionally removes `.git/` and `node_modules/`; those are machine-specific/local-only and can be recreated. The public GitHub repository remains the canonical remote: https://github.com/light337-hub/prabhakar-portfolio.
+The archive's original Git metadata showed the repository on `main` at commit `1768f2905ba4f280fd35d7029f23c7c4c8b4165d` (certificate upload). The prepared clean archive intentionally removes `.git/` and `node_modules/`; those are machine-specific/local-only and can be recreated. The public GitHub repository remains the canonical remote: https://github.com/light337-hub/Prabhakar-j--portfolio.
 
 ### Baseline file structure
 
@@ -757,7 +800,7 @@ Official references (check again because product details can change):
 
 ## 7. GitHub and local development
 
-Public repository: https://github.com/light337-hub/prabhakar-portfolio
+Public repository: https://github.com/light337-hub/Prabhakar-j--portfolio
 Branch at archive creation: `main`
 Last verified source commit in archive: `1768f2905ba4f280fd35d7029f23c7c4c8b4165d`.
 

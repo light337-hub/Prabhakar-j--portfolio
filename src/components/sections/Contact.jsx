@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { ArrowUpRight, Download, Mail, Phone } from 'lucide-react'
+import { ArrowUpRight, Download, Mail, MapPin, Phone } from 'lucide-react'
 import Socials from './Socials'
 import useCosmosParallax from '../../hooks/useCosmosParallax'
 import useSceneAnchor from '../../hooks/useSceneAnchor'
@@ -41,6 +41,7 @@ export default function Contact() {
       <p className="cc-3">I'm open to opportunities, collaborations and interesting projects.</p>
       <div className="contact-actions cc-4"><a className="btn btn-gold" href={links.gmail} target="_blank" rel="noopener noreferrer">Send an Email <ArrowUpRight size={16}/></a><a className="btn btn-outline" href={links.resume} target="_blank" rel="noopener noreferrer"><Download size={15}/> View Resume</a></div>
       <div className="contact-details cc-5"><a href={links.gmail} target="_blank" rel="noopener noreferrer"><Mail size={15}/> {links.email}</a><a href={links.tel}><Phone size={15}/> {links.phone}</a></div>
+      <p className="contact-location cc-5"><MapPin size={15} aria-hidden="true"/><span>MADURAI, INDIA</span></p>
       <div className="cc-6"><Socials/></div>
     </div>
     <div className="contact-stage" aria-hidden="true">

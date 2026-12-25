@@ -26,12 +26,15 @@ varying vec2 vUv; varying vec3 vN; varying vec3 vV;
 void main(){
   vec3 N = normalize(vN), V = normalize(vV), L = normalize(uSun);
   float nl = dot(N, L);
-  vec3 day = texture2D(uDay, vUv).rgb;
+  vec3 day = texture2D(uDay, vUv, 0.9).rgb;                      // PHASE 7: mip bias softens the baked high-frequency land grain
   float lum = dot(day, vec3(0.299, 0.587, 0.114));
   float water = smoothstep(0.02, 0.16, day.b - max(day.r, day.g * 0.92)) * (1.0 - smoothstep(0.55, 0.8, lum));
 
+  // PHASE 7 grade: calm over-saturated greens toward a warm olive-gold, ocean left untouched
+  day = mix(day, mix(vec3(lum), day, 0.78) * vec3(1.05, 1.0, 0.93), 1.0 - water);
+
   // soft cloud shadow on the surface (the cloud sphere is drawn separately)
-  float cs = texture2D(uClouds, vUv + uCloudShift).r;
+  float cs = texture2D(uClouds, vUv + uCloudShift, 0.6).r;
   float shadow = 1.0 - uCloudShadow * smoothstep(0.3, 0.9, cs);
 
   float lit = smoothstep(-0.10, 0.34, nl);                       // day / night with a soft terminator
@@ -77,8 +80,8 @@ uniform sampler2D uClouds; uniform vec3 uSun; uniform float uReveal;
 varying vec2 vUv; varying vec3 vN; varying vec3 vV;
 void main(){
   vec3 N = normalize(vN), V = normalize(vV), L = normalize(uSun);
-  float c = texture2D(uClouds, vUv).r;
-  float a = smoothstep(0.40, 1.0, c) * 0.58;
+  float c = texture2D(uClouds, vUv, 0.6).r;
+  float a = smoothstep(0.26, 0.98, c) * 0.62;                     // PHASE 7: wider ramp + mip bias = soft cloud bodies, no speckle
   float nl = dot(N, L);
   float lit = smoothstep(-0.12, 0.36, nl);
   vec3 col = vec3(1.0, 0.98, 0.95) * (0.04 + 1.25 * max(nl, 0.0)) * lit;

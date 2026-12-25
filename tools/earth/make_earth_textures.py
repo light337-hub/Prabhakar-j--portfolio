@@ -35,7 +35,7 @@ def fnoise(shape, beta=2.2, ax=1.0, seed_rng=None):
     h, w = shape
     fy = np.fft.fftfreq(h)[:, None] * h
     fx = np.fft.fftfreq(w)[None, :] * w
-    k = np.sqrt((fx / ax) ** 2 + fy ** 2); k[0, 0] = 1.0
+    k = np.sqrt((fx * ax) ** 2 + fy ** 2); k[0, 0] = 1.0   # PHASE 7 FIX: was fx / ax, which made features TALLER than wide (vertical stripes)
     spec = np.fft.fft2(r.standard_normal(shape).astype(np.float32)) * (k ** (-beta / 2.0))
     spec[0, 0] = 0
     n = np.fft.ifft2(spec).real.astype(np.float32)
